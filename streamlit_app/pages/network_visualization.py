@@ -1,6 +1,7 @@
 import streamlit as st
 import networkx as nx
 import matplotlib.pyplot as plt
+from networkx.algorithms.community import greedy_modularity_communities
 
 COLORS = ["#6B8E5A", "#C8782A", "#8C5A3C", "#3F6C7A", "#D4A94A", "#A8483A", "#4A4036"]
 
@@ -17,7 +18,7 @@ EDGES = [
 
 st.header("Class Friendship Network Visualization")
 
-groups = nx.community.greedy_modularity_communities(G)
+groups = greedy_modularity_communities(G)
 color_of = {n: GROUP_COLORS[i % len(GROUP_COLORS)] for i, g in enumerate(groups) for n in g}
 
 node_colors = [color_of[n] for n in G.nodes()]
