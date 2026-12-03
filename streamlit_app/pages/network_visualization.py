@@ -19,6 +19,7 @@ EDGES = [
 
 st.header("Class Friendship Network Visualization")
 
+#Creating the graph for visualization
 G = nx.Graph(EDGES)
 pos = nx.spring_layout(G, seed=42)
 
