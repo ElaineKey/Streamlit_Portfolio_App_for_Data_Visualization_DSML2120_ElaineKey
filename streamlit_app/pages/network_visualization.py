@@ -6,6 +6,7 @@ from networkx.algorithms.community import greedy_modularity_communities
 COLORS = ["#6B8E5A", "#C8782A", "#8C5A3C", "#3F6C7A", "#D4A94A", "#A8483A", "#4A4036"]
 
 BG = COLORS[6]
+EDGE = COLORS[4] 
 CREAM = "#F3EAD7"
 GROUP_COLORS = [COLORS[0], COLORS[1], COLORS[3], COLORS[5], COLORS[4]]
 
@@ -17,6 +18,9 @@ EDGES = [
 ]
 
 st.header("Class Friendship Network Visualization")
+
+G = nx.Graph(EDGES)
+pos = nx.spring_layout(G, seed=42)
 
 groups = greedy_modularity_communities(G)
 color_of = {n: GROUP_COLORS[i % len(GROUP_COLORS)] for i, g in enumerate(groups) for n in g}
