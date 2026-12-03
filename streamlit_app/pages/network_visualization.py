@@ -37,7 +37,8 @@ nx.draw_networkx_edges(G, pos, ax=ax, edge_color=EDGE, width=1.5, alpha=0.5)
 nx.draw_networkx_nodes(G, pos, ax=ax, node_color=node_colors, node_size=sizes,
                        edgecolors=CREAM, linewidths=1.5)
 nx.draw_networkx_labels(G, pos, ax=ax, font_size=10,
-                        font_weight="bold", font_color=CREAM)
+                        font_weight="bold", font_color=CREAM,
+                        font_family="Arial")
 
 ax.axis("off")
 fig.tight_layout()
